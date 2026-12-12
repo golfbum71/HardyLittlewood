@@ -1,7 +1,7 @@
 name = "my_project"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["MyProject"]
+defaultTargets = ["MyProject", "DeepMindBridge"]
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -22,3 +22,6 @@ name = "Solution"
 
 [[lean_lib]]
 name = "Challenge"
+
+[[lean_lib]]
+name = "DeepMindBridge"
