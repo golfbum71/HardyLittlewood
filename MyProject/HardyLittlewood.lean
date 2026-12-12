@@ -619,11 +619,11 @@ that the exact count of prime k-tuples up to `N` is asymptotically
 -/
 
 /-- The actual count of `n < N` such that `n + t` is prime for every `t ∈ T`. -/
-private noncomputable def actualTupleCount (T : Finset Nat) (N : Nat) : Nat :=
+noncomputable def actualTupleCount (T : Finset Nat) (N : Nat) : Nat :=
   ((Finset.range N).filter (fun n => ∀ t ∈ T, (n + t).Prime)).card
 
 /-- The conjectured main term: `C_k · N / (log N)^k`. -/
-private noncomputable def hardyLittlewoodMainTerm (T : Finset Nat) (N : Nat) : Real :=
+noncomputable def hardyLittlewoodMainTerm (T : Finset Nat) (N : Nat) : Real :=
   hardyLittlewoodConstant T * (N : Real) / (Real.log N) ^ T.card
 
 /-- **The Hardy–Littlewood conjecture**, stated precisely as a `Prop` and

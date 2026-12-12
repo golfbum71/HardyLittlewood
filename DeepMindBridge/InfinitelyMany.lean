@@ -33,7 +33,7 @@ namespace HardyLittlewood
 
 /-- **Routine.** `x / (log x)^j` grows without bound as `x` grows (logarithms grow more slowly
 than `x`). The same proof as in `Challenge.lean`. -/
-private theorem tendsto_div_log_pow_atTop (j : ℕ) :
+theorem tendsto_div_log_pow_atTop (j : ℕ) :
     Tendsto (fun x : ℝ => x / (Real.log x) ^ j) atTop atTop := by
   -- `(log x)^j / x` tends to 0,
   have hz : Tendsto (fun x : ℝ => Real.log x ^ j / x) atTop (nhds 0) := by
