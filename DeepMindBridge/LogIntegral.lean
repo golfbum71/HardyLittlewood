@@ -97,9 +97,14 @@ theorem hasDerivAt_div_log_pow (J : ℕ) {t : ℝ} (ht : 1 < t) :
   -- then the quotient rule for `y / log^(J+1) y`,
   have h2 := (hasDerivAt_id' t).fun_div h1 (pow_ne_zero _ hl0)
   -- and simplify the result to the claimed form.
-  convert h2 using 1
-  try simp only [Nat.add_sub_cancel]
+  refine h2.congr_deriv ?_
+  -- `(1 · L^(J+1) - t · (J+1) L^J / t) / L^(2J+2) = 1/L^(J+1) - (J+1)/L^(J+2)`, with `L = log t`.
+  rw [Nat.add_sub_cancel]
   push_cast
+  have hLJ : Real.log t ^ J ≠ 0 := pow_ne_zero _ hl0
+  rw [div_sub_div _ _ (pow_ne_zero _ hl0) (pow_ne_zero _ hl0),
+    div_eq_div_iff (pow_ne_zero _ (pow_ne_zero _ hl0))
+      (mul_ne_zero (pow_ne_zero _ hl0) (pow_ne_zero _ hl0))]
   field_simp
   ring
 
