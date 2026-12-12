@@ -65,6 +65,29 @@ beyond it.
 
 All of `MyProject/HardyLittlewood.lean`'s content is namespaced under `RNS`.
 
+### Part E — Bridge to Google DeepMind's Formal Conjectures
+
+`DeepMindBridge/` states results about the exact wording of the first Hardy–Littlewood
+conjecture in [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures)
+(`FormalConjectures/Wikipedia/HardyLittlewood.lean`, commit `80b5e12`). Their definitions are
+copied word for word into `DeepMindBridge/Statement.lean` (same Lean and Mathlib versions);
+`python3 scripts/check_statement.py <path to their file>` checks the copy.
+
+For a tuple $(m_0, \dots, m_k)$ with $m_0 = 0$, the other $m_i$ even, all different, and missing
+a residue class modulo every prime:
+
+| Result | File | Conditional? |
+|---|---|---|
+| `constant_pos`: their constant $C_P$ is positive | `ConstantPos.lean` | no |
+| `infinite_of_firstHardyLittlewoodConjectureFor`: their conjecture implies infinitely many admissible prime constellations | `InfinitelyMany.lean` | yes, on their conjecture |
+| `firstHardyLittlewoodConjectureFor_iff`: their statement is equivalent to `RNS.hardyLittlewoodConjecture` | `Equivalence.lean` | no (an equivalence of two open statements) |
+
+Supporting steps: `constant_eq` (their $2^k\prod_{q\ge3}$ equals the product over all primes,
+`ConstantEq.lean`), `primeTupleCounting_eq` (their count up to $n$ is this repository's count
+below $n+1$, `Counting.lean`), `logInt_isEquivalent` ($\int_2^x dt/\log^{K}t \sim x/\log^{K}x$,
+`LogIntegral.lean`). All build with standard axioms only (`#print axioms` in `DeepMindBridge.lean`).
+
+
 ## Repository Structure
 ```
 my_project/
@@ -110,7 +133,10 @@ lake build MyProject
 lake build Solution
 lake build Challenge
 lake build Bridge
+lake build DeepMindBridge
 ```
+
+The CI builds documentation (docgen, about 1h50) only on `main`; branch builds take a few minutes.
 
 ## Project Status
 

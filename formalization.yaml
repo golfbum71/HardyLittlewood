@@ -34,6 +34,21 @@ status:
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
       comparator_config: ""
+    - declaration: "HardyLittlewood.constant_pos"
+      file: "DeepMindBridge/ConstantPos.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: ""
+    - declaration: "HardyLittlewood.infinite_of_firstHardyLittlewoodConjectureFor"
+      file: "DeepMindBridge/InfinitelyMany.lean"
+      sorry_count: 0 # conditional on FirstHardyLittlewoodConjectureFor
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: ""
+    - declaration: "HardyLittlewood.firstHardyLittlewoodConjectureFor_iff"
+      file: "DeepMindBridge/Equivalence.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: ""
   literature_dependencies:
     - statement: "QuantitativeHardyLittlewood (the k-tuple conjecture itself)"
       source: "Partitio Numerorum III"
