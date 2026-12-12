@@ -98,7 +98,8 @@ theorem hasDerivAt_div_log_pow (J : ℕ) {t : ℝ} (ht : 1 < t) :
   have h2 := (hasDerivAt_id' t).fun_div h1 (pow_ne_zero _ hl0)
   -- and simplify the result to the claimed form.
   convert h2 using 1
-  simp only [Nat.add_sub_cancel, Nat.cast_add, Nat.cast_one]
+  try simp only [Nat.add_sub_cancel]
+  push_cast
   field_simp
   ring
 
@@ -279,15 +280,17 @@ theorem logInt_succ_isEquivalent (K : ℕ) :
   simp only [Pi.sub_apply]
   have hn3' : (3 : ℝ) ≤ n := by exact_mod_cast hn3
   -- The difference is the integral over `[n, n + 1]`,
+  have hnn : (n : ℝ) ≤ ((n + 1 : ℕ) : ℝ) := by push_cast; linarith
   have hdiff : logInt K ((n + 1 : ℕ) : ℝ) - logInt K n
       = ∫ t in (n : ℝ)..((n + 1 : ℕ) : ℝ), 1 / Real.log t ^ K := by
-    unfold logInt
-    rw [← intervalIntegral.integral_add_adjacent_intervals
+    -- split `[2, n + 1]` at `n`
+    have hadj := intervalIntegral.integral_add_adjacent_intervals
+      (a := (2 : ℝ)) (b := (n : ℝ)) (c := ((n + 1 : ℕ) : ℝ))
       (intervalIntegrable_const_div_log_pow 1 K (by norm_num) (by linarith))
-      (intervalIntegrable_const_div_log_pow 1 K (by linarith) (by push_cast; linarith))]
-    ring
+      (intervalIntegrable_const_div_log_pow 1 K (by linarith) hnn)
+    unfold logInt
+    linarith
   rw [hdiff]
-  have hnn : (n : ℝ) ≤ ((n + 1 : ℕ) : ℝ) := by push_cast; linarith
   -- which is at least 0,
   have h0 : 0 ≤ ∫ t in (n : ℝ)..((n + 1 : ℕ) : ℝ), 1 / Real.log t ^ K := by
     apply intervalIntegral.integral_nonneg hnn
@@ -308,7 +311,8 @@ theorem logInt_succ_isEquivalent (K : ℕ) :
         rw [div_le_one (by linarith)]
         exact this)
     rw [intervalIntegral.integral_const, smul_eq_mul] at hm
-    push_cast at hm
+    have hlen : ((n + 1 : ℕ) : ℝ) - n = 1 := by push_cast; ring
+    rw [hlen] at hm
     linarith
   -- The integral up to `n` is at least `1/c`, so `1 ≤ c × (integral up to n)`.
   have hpos : 0 ≤ logInt K n := le_trans (by positivity) hbig

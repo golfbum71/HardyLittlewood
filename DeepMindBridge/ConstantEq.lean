@@ -83,11 +83,10 @@ least 3: a prime that is not 2 is at least 3, and a prime at least 3 is not 2. T
 bookkeeping that lets one product be rewritten as the other. -/
 def primesNeTwoEquiv :
     { q : ℕ // q.Prime ∧ 3 ≤ q } ≃ ↥(({primeTwo} : Set Nat.Primes)ᶜ) where
-  toFun q := ⟨⟨q.1, q.2.1⟩, by
+  toFun q := ⟨(⟨q.1, q.2.1⟩ : Nat.Primes), by
     -- A prime that is at least 3 is not 2.
-    rw [Set.mem_compl_singleton_iff]
     intro h
-    have h2 := congrArg Subtype.val h
+    have h2 := congrArg Subtype.val (Set.mem_singleton_iff.mp h)
     simp only [primeTwo] at h2
     have := q.2.2
     omega⟩
@@ -137,7 +136,7 @@ theorem constant_eq {k : ℕ} (m : Fin k.succ → ℕ) (h0 : m 0 = 0)
   have hsplit := Multipliable.tprod_mul_tprod_compl hms hmsc
   -- The prime-2 part is `2^k`.
   have htwo : (∏' x : s, F x) = 2 ^ k := by
-    show (∏' x : ({primeTwo} : Set Nat.Primes), F x) = 2 ^ k
+    change (∏' x : ({primeTwo} : Set Nat.Primes), F x) = 2 ^ k
     rw [tprod_singleton primeTwo F]
     exact singularSeriesFactor_two m h0 heven hinj
   -- The other-primes part is Formal Conjectures' product, after relabelling.
