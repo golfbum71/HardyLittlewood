@@ -178,7 +178,11 @@ theorem constant_pos {k : ℕ} (m : Fin k.succ → ℕ) (hinj : Function.Injecti
       ‖RNS.singularSeriesDelta (offsetSet m) q.1‖ :=
     (RNS.singularSeriesDeltaSummable _ hk).comp_injective
       (i := fun q : { q : ℕ // q.Prime ∧ 3 ≤ q} => (⟨q.1, q.2.1⟩ : Nat.Primes))
-      (fun a b hab => Subtype.ext (congrArg Subtype.val hab))
+      (by
+        intro a b hab
+        -- Two subtype elements sent to the same prime have the same value.
+        have h := congrArg Subtype.val hab
+        exact Subtype.ext h)
   -- So the product written with `1 + δ(q)` is positive, and so is `2^k` times it.
   have hprod : 0 < 2 ^ k * ∏' (q : { q : ℕ // q.Prime ∧ 3 ≤ q}),
       (1 + RNS.singularSeriesDelta (offsetSet m) q.1) :=
